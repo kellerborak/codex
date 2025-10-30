@@ -1,0 +1,59 @@
+import random
+
+def play_round():
+    """
+    Plays one round of the guessing game.
+    Returns number of guesses the player took.
+    """
+    secret_number = random.randint(1, 20)
+    guesses = 0
+
+    print("I'm thinking of a number between 1 and 20.")
+
+    while True:
+        guess_text = input("Your guess: ")
+
+        # make sure they typed a number
+        if not guess_text.isdigit():
+            print("Please type a whole number.")
+            continue
+
+        guess = int(guess_text)
+        guesses += 1
+
+        if guess < secret_number:
+            print("Too low.")
+        elif guess > secret_number:
+            print("Too high.")
+        else:
+            print(f"Nice. You got it in {guesses} guesses.")
+            return guesses
+
+def main():
+    print("=== Guess The Number ===")
+    rounds_played = 0
+    best_score = None  # lower is better
+
+    while True:
+        rounds_played += 1
+        print(f"\nRound {rounds_played}")
+        guesses_this_round = play_round()
+
+        # update best score
+        if best_score is None or guesses_this_round < best_score:
+            best_score = guesses_this_round
+            print("New best score!")
+
+        # show stats
+        print("\nStats:")
+        print(f"- Rounds played: {rounds_played}")
+        print(f"- Best score (fewest guesses): {best_score}")
+
+        # ask to play again
+        again = input("\nPlay again? (y/n): ").strip().lower()
+        if again != "y":
+            print("\nThanks for playing.")
+            break
+
+if __name__ == "__main__":
+    main()
